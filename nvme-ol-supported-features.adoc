@@ -28,11 +28,6 @@ NVMe over Fabrics (NVMe-oF) 支持的主机配置功能因您的 ONTAP 和 Oracl
 | 9.16.1 或更高版本 
 
 
-| 从 Oracle Linux 9.6 开始，nvme 支持"queue-depth"i/o 策略，并且默认启用该选项。  a| 
-9.6 或更高版本
-| 9.10.1 或更高版本 
-
-
 | Oracle Linux 主机和ONTAP控制器之间通过 NVMe/TCP 支持安全的带内身份验证。  a| 
 9.4 或更高版本
 | 9.12.1 或更高版本 

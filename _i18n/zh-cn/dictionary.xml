@@ -2176,7 +2176,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="a5c716013078dd15638d6d9cf1466975" category="list-text">了解 Oracle Linux KVM 和虚拟化</block>
   <block id="b3e018ca1c4737bdf435a321f361476b" category="paragraph">Oracle Linux 可以作为 KVM 主机。这样，您就可以使用基于 Linux 内核的虚拟机 (KVM) 技术在单个物理服务器上运行多个虚拟机。您可以使用 Oracle Linux Virtualization Manager 管理和支持多个 Oracle Linux KVM 主机，该管理器基于开源 oVirt 项目构建。KVM 主机不需要对ONTAP LUN 进行显式主机配置设置。</block>
   <block id="96839076af527faadb578a71a5e32033" category="paragraph">NVMe-oF 与 Oracle Linux 9.x 存在以下已知限制：</block>
-  <block id="01d327bb6410ed7ce1a3a75754002849" category="paragraph">主机上的 Oracle Linux 9.x 将 NVMe-oF 的默认 iopolicy 设置为<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>。从 Oracle Linux 9.6 开始，您可以将 iopolicy 更改为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> 通过修改 udev 规则文件。</block>
   <block id="b9908e7dd449843af949631c92e15e09" category="list-text">找到设置NetApp ONTAP控制器 iopolicy 的那行代码。</block>
   <block id="87a7f5650d1515a9aa05f05e2e75e27c" category="paragraph">以下示例展示了一条示例规则：</block>
   <block id="84acde248a4e307a6672632785153fc4" category="admonition">新的 iopolicy 会自动应用于匹配的NetApp ONTAP控制器设备。无需重启。</block>
@@ -2320,7 +2319,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="026e7910f8597707ea78ced9009402b0" category="paragraph">Oracle Linux 10.x 主机将 NVMe-oF 的默认 iopolicy 设置为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。您可以通过修改 udev 规则文件将 iopolicy 更改为<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>。</block>
   <block id="93653ae68b7f62e4baef589277623491" category="paragraph">以下示例输出显示了托管在双节点 ONTAP 控制器上的命名空间，该命名空间适用于具有 NVMe/FC 的 AFF、FAS、ASA 或 ASA r2 系统。</block>
   <block id="6f412196079d9e58544081f4700ce25f" category="paragraph">以下示例输出显示了托管在双节点 ONTAP 控制器上的命名空间，适用于具有 NVMe/TCP 的 AFF、FAS、ASA 或 ASA r2 系统。</block>
-  <block id="8ae4d61c82b1c9b58e4acbd1373806b2" category="cell">从 Oracle Linux 9.6 开始，nvme 支持"queue-depth"i/o 策略，并且默认启用该选项。</block>
   <block id="d3c49c5822283d264df05a1fd8b0870e" category="inline-link-macro">为 Oracle Linux 10 配置 NVMe</block>
   <block id="7d3306fa564ca0cc7f3c887e0359e138" category="cell"><block ref="7d3306fa564ca0cc7f3c887e0359e138" category="inline-link-macro-rx"></block></block>
   <block id="7d3905e0cba501e1167bfeb0ef23716d" category="inline-link-macro">了解 ASA R2</block>
@@ -2415,7 +2413,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="d260773137ad0fe3e74f84c49c4bb99c" category="paragraph"><block ref="d91927ac11d01a60b7823e550f2dd7fb" category="inline-link-macro-rx"></block>.</block>
   <block id="895369022e2ee0b381f97a38ee89b758" category="admonition">AIX 要求在启用 MPIO 之前，SAN 启动磁盘只能看到一条路径。安装或迁移 AIX 启动磁盘通常需要临时限制主机的 FC 分区，使其仅包含单个 FC 启动器和单个 FC 目标。安装主机实用程序（包括 PCM 软件包）后，您可以重新启动操作系统以完全启用 MPIO。此时，将额外的 FC 启动器和 FC 目标添加到区域。然后，运行<block ref="cec798dce2562ead48807f1d57e501c6" prefix=" " category="inline-code"></block> 和<block ref="a693727332d96028bddba10ff4667b0a" prefix=" " category="inline-code"></block> 以更新启动配置，使其包含所有可用路径。</block>
   <block id="d475935aee712cb287d615a6e4a26bc1" category="paragraph">以下示例显示了<block ref="d7deb22e6166f8cce87002f8f100fbe6" prefix=" " category="inline-code"></block>程序包版本：</block>
-  <block id="a31e7639425bf11c737e817792079192" category="admonition">从 ONTAP 9.16.1 开始，NVMe/FV 和 NVMe/TCP 报告 ASA r2 系统上的所有优化路径。</block>
   <block id="4de30eb95ca1be58be49ba22cf5473b6" category="paragraph">您可以将支持的 SAN 主机配置为使用 NVMe over Fabrics (NVMe-oF) 协议，并将 ONTAP 作为存储目标。NVMe-oF 包括 NVMe over Fibre Channel (NVMe/FC) 和 NVMe over TCP (NVMe/TCP)。根据主机操作系统 (OS) 和 ONTAP 版本，您可以在主机操作系统上配置和验证 NVMe/FC 或 NVMe/TCP 协议，或同时配置和验证两者。</block>
   <block id="7f62b6154d733a7947851f13f2d6bd38" category="inline-link">了解 NVMe 配置</block>
   <block id="e3dfc2e9bc6b78cf280e7b9a8c0a2c82" category="list-text"><block ref="e3dfc2e9bc6b78cf280e7b9a8c0a2c82" category="inline-link-rx"></block></block>
@@ -2542,4 +2539,9 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="f6792f7b18dc0dcfa7d8bd38001b3244" category="doc">了解使用 ONTAP 存储的 SAN 主机的 FCP 和 iSCSI 配置</block>
   <block id="d390486f41839a86a92302ba9db2ca70" category="sidebar">HP-UX 命令参考</block>
   <block id="2e3c4b115259342652d046e93d34c90b" category="sidebar">Solaris 命令参考</block>
+  <block id="b672998df3257b8d3f6d43594b907c85" category="paragraph">适用于 Oracle Linux 9.x 版本的 iopolicy 更改：</block>
+  <block id="778d5ea75acecd54837b3bbeb4fdbb82" category="list-text">从 Oracle Linux 9.7 开始，默认 iopolicy 为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。</block>
+  <block id="7311a412af8f3d42f35ecdabb610c733" category="list-text">在 Oracle Linux 9.6 中，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block> 是默认的 iopolicy，但 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> 可作为可配置选项使用。</block>
+  <block id="0106fcf349dfaee6dbc886508d4da55a" category="list-text">对于 Oracle Linux 9.5 及更早版本，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>是唯一受支持的 NVMe-oF iopolicy。</block>
+  <block id="1ddbc1aaff9957fc7f5bca33f46f9df4" category="paragraph">如果使用的是 Oracle Linux 9.6 并希望将 iopolicy 更改为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>，请按如下所示修改 udev rules 文件：</block>
 </blocks>
