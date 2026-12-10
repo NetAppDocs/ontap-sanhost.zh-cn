@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2022.html 
 keywords: nvme, windows, enterprise 
-summary: '您可以在运行Windows Server 2022的主机上配置基于光纤通道的NVMe (NVMe/FC)、以便使用ONTAP LUN进行操作。' 
+summary: '您可以在运行 Windows Server 2022 的主机上配置 NVMe over Fibre Channel (NVMe/FC)，以便与 ONTAP 命名空间配合使用。' 
 ---
 = 为ONTAP配置采用NVMe/FC的Windows Server 2022
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: '您可以在运行Windows Server 2022的主机上配置基于光纤通
 
 
 [role="lead"]
-您可以在运行Windows Server 2022的主机上配置基于光纤通道的NVMe (NVMe/FC)、以便使用ONTAP LUN进行操作。
+您可以在运行 Windows Server 2022 的主机上配置 NVMe over Fibre Channel (NVMe/FC)，以便与 ONTAP 命名空间配合使用。
 
 .关于此任务
 您可以对适用于Windows 2022的NVMe/FC主机配置使用以下支持。在开始配置过程之前、您还应查看已知限制。
@@ -94,7 +94,7 @@ MPIO 可以识别 NVMe 设备，这些设备可在磁盘管理下查看。
 ** PDORemovedPeriod ： * 130 *
 
 
-. 选择 MPIO 策略 * 使用子集执行轮循 * 。
+. 选择 MPIO 策略 *最小队列深度*。
 . 更改注册表值：
 +
 [listing]
