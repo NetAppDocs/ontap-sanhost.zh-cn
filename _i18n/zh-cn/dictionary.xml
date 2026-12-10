@@ -2358,8 +2358,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="63c3f0dce3adfd21858e4906af8b540e" category="cell">当 NVMe/FC 协议与 ONTAP 版本 9.9.1 一起使用时，ONTAP 节点不可操作</block>
   <block id="75fe6ffd14185a732fe5c93e3655894f" category="cell">ONTAP 9.9.1 引入了对 NVMe "abort" 命令的支持。当 ONTAP 收到 "abort" 命令以中止正在等待其伙伴命令的 NVMe 融合命令时，会发生 ONTAP 节点中断。此问题仅在使用 NVMe 融合命令（例如 ESX）和光纤通道 (FC) 传输的主机上出现。</block>
   <block id="8f0a705220613d95434cdb5a4fcab23b" category="paragraph">运行 vSphere 8.x 及更高版本并使用虚拟 NVMe (vNVME) 适配器的 Linux VM 会遇到 I/O 错误，因为默认情况下会禁用 vNVMe 重试操作。为了避免在所有路径关闭 (APD) 或繁重 I/O 负载期间运行较旧内核的 Linux VM 上发生中断，VMware 引入了可调节的 "VSCSIDisableNvmeRetry" 来禁用 vNVMe 重试操作。</block>
-  <block id="439f9f6575b13433a06a0706d7693a1a" category="list-text">从 RHEL 10.1 开始，默认 iopolicy 为 queue-depth。</block>
-  <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">以下示例输出显示了在双节点 ONTAP 控制器上托管的命名空间，适用于 AFF、FAS 和 ASA 系统以及具有 NVMe/FC 的 ASA r2 系统。</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">显示 AFF、FAS 和 ASA 示例输出</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">以下示例输出显示了托管在 AFF、FAS 和 ASA 系统以及 ASA r2 系统的双节点 ONTAP 控制器上使用 NVMe/TCP 的命名空间。</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Oracle Linux 主机</block>
@@ -2420,7 +2418,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="7fdeebee493b9a3e417668ecac67c728" category="paragraph">NVMe over Fabrics (NVMe-oF) 支持的主机配置功能因您的 ONTAP 和 Oracle Linux 版本而异。</block>
   <block id="b4979b8a9257fbc55c7cf680ad6bbf80" category="cell">NVMe/FC 和 NVMe/TCP 报告 ASA r2 系统上的所有优化路径</block>
   <block id="11b1dc19c767a0b45a9e30a60b2b5afc" category="paragraph">基于 NVMe over Fabrics (NVMe-oF) 的主机配置所支持的功能因您的 ONTAP 和 Proxmox 版本而异。</block>
-  <block id="25aca67f3cb7f286630b231a00c56019" category="paragraph">在 RHEL 10.0 中，默认的 iopolicy 为 round-robin，但 queue-depth 可作为可配置选项使用。如果使用的是 RHEL 10.0，则可以通过修改 udev 规则文件将 iopolicy 更改为 queue-depth。</block>
   <block id="60b443dae63268022d6d8cb29a7515ea" category="paragraph">基于 NVMe over Fabrics (NVMe-oF) 的主机配置所支持的功能因 ONTAP 和 RHEL 版本而异。</block>
   <block id="c5b4acb51d8f8e0f3d63059f404108e9" category="paragraph">NVMe over Fabrics (NVMe-oF) 支持的主机配置功能因您的 ONTAP 和 Rocky Linux 版本而异。</block>
   <block id="f5d5b6b76188147e08fc97838c63aedb" category="paragraph">NVMe over Fabrics (NVMe-oF) 支持的主机配置功能因您的 ONTAP 和 SUSE Linux Enterprise Server 版本而异。</block>
@@ -2485,7 +2482,6 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="e6b48bcfb6f38c19b1d9f9b46825750b" category="doc">使用 NVMe/FC 为 ONTAP 存储配置 Windows Server 2019</block>
   <block id="054bbd1c65edaf2cf2b1789f41c702f0" category="doc">了解 ONTAP 存储的 SAN 主机配置</block>
   <block id="2b965faf8670edf168c87cc3e4cd7f22" category="doc">使用 Linux 主机上的 ONTAP 存储对 NVMe-oF 进行故障排除</block>
-  <block id="108d95e5dc2ef949553c9a0fafc69b42" category="sidebar">了解 SAN 工具包</block>
   <block id="99d9fff5cb102bc1af76475056d30628" category="sidebar">了解 FCP 和 iSCSI 配置</block>
   <block id="2577436e0a1529b400f7af13bf054dd3" category="sidebar">了解 NVMe-oF 配置</block>
   <block id="e00f09f4cda9392c891c49988b80edc8" category="sidebar">SLES-FCP</block>
@@ -2562,4 +2558,10 @@ FC驱动程序绑定已从更改为<block ref="b9ca0a083600812be33f42f91f00492c"
   <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">您可以在运行 Windows Server 2022 的主机上配置 NVMe over Fibre Channel (NVMe/FC)，以便与 ONTAP 命名空间配合使用。</block>
   <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">适用于具有 ONTAP 命名空间的 Windows Server 2025 的 NVMe/FC 主机配置。</block>
   <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">您可以在运行 Windows Server 2025 的主机上配置 NVMe over Fibre Channel (NVMe/FC)，以使用 ONTAP 命名空间进行操作。</block>
+  <block id="1d630254d2c5367f0b0576a10d6ac199" category="paragraph">默认 iopolicy 取决于 RHEL 10.x 版本：</block>
+  <block id="308de3ecc72ccc9e836a5545898b655d" category="list-text">从 RHEL 10.1 开始，默认 iopolicy 为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。</block>
+  <block id="b67eadb59a4160d817c30976cc35992c" category="list-text">在 RHEL 10.0 中，默认 iopolicy 为<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>，但<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>可作为可配置选项使用。</block>
+  <block id="58e3e8e4b74968595e295f10fb7ee4c0" category="listing-title">RHEL 10.1 及更高版本</block>
+  <block id="f50ad339a2fcf7aedfe431f3ae3ef107" category="listing-title">RHEL 10.0</block>
+  <block id="8b6ddde590b02c9283e66c1085fa1c89" category="admonition">RHEL 10.1 及更高版本的默认 iopolicy 为<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。RHEL 10.0 的默认 iopolicy 为<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>。</block>
 </blocks>
